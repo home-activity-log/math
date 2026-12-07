@@ -1,13 +1,53 @@
 <!DOCTYPE html>
 <html lang="ja">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewpoint"
-      content="width=device-width, initial-scale=1.0">
-    <title>math</title>
-  </head>
-  <body>
-    <h1>数学の学習</h1>
-    <p>サイトの作成に成功しました！</p>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 30px; background-color: #f8fafc; }
+    svg { background-color: #ffffff; box-shadow: 0 4px 10px rgba(0,0,0,0.1); overflow: visible; }
+    .label { font-size: 13px; font-weight: bold; fill: #1e293b; }
+    .height-label { font-size: 12px; font-weight: bold; fill: #dc2626; }
+  </style>
+</head>
+<body>
+  <!-- 10倍拡大サイズ: 1辺 14.142cm (10√2 cm) -->
+  <!-- 4つの三角形: 底辺 14.142cm / 高さ 7.071cm (5√2 cm) -->
+  <svg width="14.142cm" height="14.142cm" viewBox="0 0 400 400" xmlns="http://w3.org">
+    <!-- 正方形の外枠 -->
+    <rect x="0" y="0" width="400" height="400" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3" />
+    
+    <!-- 2本の対角線 -->
+    <line x1="0" y1="0" x2="400" y2="400" stroke="#2563eb" stroke-width="2" />
+    <line x1="400" y1="0" x2="0" y2="400" stroke="#2563eb" stroke-width="2" />
+    
+    <!-- 各三角形の高さを示す赤い点線（中心 200,200 から各辺の中点へ） -->
+    <!-- 上の三角形の高さ -->
+    <line x1="200" y1="200" x2="200" y2="0" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,5" />
+    <polyline points="190,0 190,10 200,10" fill="none" stroke="#dc2626" stroke-width="1.5" />
+    
+    <!-- 下の三角形の高さ -->
+    <line x1="200" y1="200" x2="200" y2="400" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,5" />
+    <polyline points="200,390 210,390 210,400" fill="none" stroke="#dc2626" stroke-width="1.5" />
+    
+    <!-- 左の三角形の高さ -->
+    <line x1="200" y1="200" x2="0" y2="200" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,5" />
+    <polyline points="0,190 10,190 10,200" fill="none" stroke="#dc2626" stroke-width="1.5" />
+    
+    <!-- 右の三角形の高さ -->
+    <line x1="200" y1="200" x2="400" y2="200" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,5" />
+    <polyline points="390,200 390,210 400,210" fill="none" stroke="#dc2626" stroke-width="1.5" />
+    
+    <!-- 4つの底辺（正方形の各辺）のラベル -->
+    <text x="200" y="-10" text-anchor="middle" class="label">底辺: 約14.14cm (10√2 cm)</text>
+    <text x="200" y="422" text-anchor="middle" class="label">底辺: 約14.14cm (10√2 cm)</text>
+    <text x="-12" y="200" text-anchor="middle" transform="rotate(-90 -12 200)" class="label">底辺: 約14.14cm</text>
+    <text x="415" y="200" text-anchor="middle" transform="rotate(90 415 200)" class="label">底辺: 約14.14cm</text>
+    
+    <!-- 4つの高さのラベル -->
+    <text x="206" y="95" text-anchor="start" class="height-label">高さ: 約7.07cm</text>
+    <text x="206" y="310" text-anchor="start" class="height-label">高さ: 約7.07cm</text>
+    <text x="100" y="192" text-anchor="middle" class="height-label">高さ: 7.07cm</text>
+    <text x="300" y="192" text-anchor="middle" class="height-label">高さ: 7.07cm</text>
+  </svg>
+</body>
 </html>
